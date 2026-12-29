@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | The Star Games</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .settings-container {
+      max-width: 650px;
+      margin: 45px auto;
+      padding: 25px;
+      background: rgba(20, 22, 55, 0.95);
+      border: 1px solid #6555aa;
+      border-radius: 18px;
+    }
+    .setting-section {
+      padding: 15px 0;
+      border-bottom: 1px solid #514b80;
+    }
+    .settings-container input,
+    .settings-container button {
+      padding: 10px;
+      margin: 7px 0;
+      border-radius: 7px;
+    }
+    .settings-container input {
+      background: #101329;
+      color: white;
+      border: 1px solid #514b80;
+    }
+    .settings-container button {
+      background: #8064e8;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    #profilePreview {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 50%;
+      display: none;
+    }
+    .danger {
+      background: #9c354e !important;
+    }
+  </style>
+</head>
+<body>
+  <main class="settings-container">
+    <h1>Account Settings</h1>
+    <p>Customize your Star Games experience.</p>
+
+    <section class="setting-section">
+      <h2>Profile</h2>
+      <label for="displayName">Display Name</label><br>
+      <input id="displayName" maxlength="30" placeholder="Display name"><br>
+
+      <label for="profilePicture">Profile Picture</label><br>
+      <input id="profilePicture" type="file" accept="image/*">
+      <img id="profilePreview" alt="Profile preview"><br>
+
+      <label for="profileColor">Profile Color</label><br>
+      <input id="profileColor" type="color" value="#8064e8"><br>
+
+      <button id="saveProfile">Save Profile Changes</button>
+    </section>
+
+    <section class="setting-section">
+      <h2>Privacy</h2>
+      <label>
+        <input type="checkbox" id="showProfile" checked>
+        Allow other users to see my profile
+      </label><br>
+      <label>
+        <input type="checkbox" id="showActivity">
+        Show my activity
+      </label><br>
+      <button id="savePrivacy">Save Privacy Settings</button>
+    </section>
+
+    <section class="setting-section">
+      <h2>Password & Security</h2>
+      <p>Need help accessing your account?</p>
+      <a href="forgot-password.html">
+        <button type="button">Forgot / Reset Password</button>
+      </a>
+    </section>
+
+    <section class="setting-section">
+      <h2>Account</h2>
+      <button id="logout">Log Out</button><br>
+      <button id="deleteAccount" class="danger">Delete Account</button>
+      <p id="message"></p>
+    </section>
+
+    <p><a href="index.html">Back to Home</a></p>
+  </main>
+
+  <script>
+    const message = document.getElementById("message");
+
+    document.getElementById("profilePicture").addEventListener("change", event => {
+      const file = event.target.files[0];
+      if (!file || !file.type.startsWith("image/")) return;
+
+      const preview = document.getElementById("profilePreview");
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = "block";
+    });
+
+    document.getElementById("saveProfile").addEventListener("click", () => {
+      message.textContent =
+        "Profile saving requires the account system.";
+    });
+
+    document.getElementById("savePrivacy").addEventListener("click", () => {
+      message.textContent =
+        "Privacy saving requires the account system.";
+    });
+
+    document.getElementById("logout").addEventListener("click", () => {
+      message.textContent = "You are not connected to an account yet.";
+    });
+
+    document.getElementById("deleteAccount").addEventListener("click", () => {
+      message.textContent =
+        "Account deletion requires the secure account system.";
+    });
+  </script>
+</body>
+</html>

@@ -1,1 +1,163 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In | The Star Games</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .login-container {
+      max-width: 430px;
+      margin: 65px auto;
+      padding: 30px;
+      background: #171a36;
+      border: 1px solid #66518f;
+      border-radius: 18px;
+    }
+
+    .login-container h1 {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .login-container p {
+      text-align: center;
+      color: #c6c8df;
+      margin-bottom: 25px;
+    }
+
+    .login-container label {
+      display: block;
+      margin: 15px 0 7px;
+    }
+
+    .login-container input:not([type="checkbox"]) {
+      width: 100%;
+      padding: 13px;
+      border-radius: 8px;
+      border: 1px solid #66518f;
+      background: #0c1028;
+      color: white;
+    }
+
+    .login-container button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f5d477, #c5a4ff);
+      color: #101027;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .login-container a {
+      color: #c5a4ff;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .remember label {
+      margin: 0;
+    }
+
+    .password-wrap {
+      display: flex;
+      gap: 8px;
+    }
+
+    .password-wrap input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .password-wrap button {
+      width: auto;
+      margin: 0;
+      padding: 0 12px;
+      background: #39305f;
+      color: white;
+    }
+
+    .login-links {
+      text-align: center;
+      margin-top: 22px;
+      line-height: 2;
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <a class="brand" href="index.html">✦ THE STAR GAMES</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="games.html">Gaming</a>
+    <a href="info.html">Info</a>
+    <a href="gzp.html">GZP</a>
+    <a href="community.html">Community</a>
+  </nav>
+</header>
+
+<main class="login-container">
+  <div class="star-logo" style="text-align:center;font-size:55px">✦</div>
+
+  <h1>Welcome Back</h1>
+  <p>Return to your universe.</p>
+
+  <form id="loginForm">
+    <label for="username">Username</label>
+    <input id="username" type="text" required autocomplete="username">
+
+    <label for="password">Password</label>
+    <div class="password-wrap">
+      <input id="password" type="password" required
+             autocomplete="current-password">
+      <button type="button" id="showPassword">Show</button>
+    </div>
+
+    <div class="remember">
+      <input type="checkbox" id="remember">
+      <label for="remember">Remember me</label>
+    </div>
+
+    <button type="submit">LOG IN</button>
+  </form>
+
+  <div class="login-links">
+    <a href="forgot-password.html">Forgot password?</a>
+    <br>
+    Don't have an account?
+    <a href="signup.html">Create one</a>
+  </div>
+
+  <p id="loginMessage" role="status" style="margin-top:15px"></p>
+</main>
+
+<script>
+  const password = document.getElementById("password");
+  const showPassword = document.getElementById("showPassword");
+
+  showPassword.addEventListener("click", () => {
+    const visible = password.type === "password";
+    password.type = visible ? "text" : "password";
+    showPassword.textContent = visible ? "Hide" : "Show";
+  });
+
+  document.getElementById("loginForm").addEventListener("submit", event => {
+    event.preventDefault();
+    document.getElementById("loginMessage").textContent =
+      "Account login is not connected yet. Secure authentication is coming soon!";
+  });
+</script>
+
+</body>
+</html>
+

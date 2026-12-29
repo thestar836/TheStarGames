@@ -1,1 +1,144 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | The Star Games</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .signup-box {
+      max-width: 480px;
+      margin: 55px auto;
+      padding: 30px;
+      background: rgba(20, 22, 55, 0.9);
+      border: 1px solid #6555aa;
+      border-radius: 18px;
+    }
+    .signup-box input, .signup-box button {
+      width: 100%;
+      padding: 12px;
+      margin: 9px 0;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+    .signup-box input {
+      background: #101329;
+      color: white;
+      border: 1px solid #514b80;
+    }
+    .signup-box button {
+      background: #8064e8;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .signup-box label { display: block; margin-top: 12px; }
+    #strength, #message { font-size: 13px; }
+    #preview {
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: none;
+      margin: 12px auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-box">
+    <h1>Create Your Account</h1>
+    <p>Join The Star Games universe.</p>
+
+    <form id="signupForm">
+      <label for="username">Username</label>
+      <input id="username" required maxlength="20"
+        placeholder="Choose a username">
+
+      <label for="displayName">Display Name</label>
+      <input id="displayName" required maxlength="30"
+        placeholder="What should people call you?">
+
+      <label for="email">Email (for verification and recovery)</label>
+      <input id="email" type="email" required
+        placeholder="Your email address">
+
+      <label for="password">Password</label>
+      <input id="password" type="password" required minlength="8"
+        placeholder="At least 8 characters">
+
+      <label>
+        <input type="checkbox" id="showPassword" style="width:auto">
+        Show password
+      </label>
+
+      <p id="strength">Password strength: Not entered</p>
+
+      <label for="confirmPassword">Confirm Password</label>
+      <input id="confirmPassword" type="password" required
+        placeholder="Enter your password again">
+
+      <label for="picture">Profile Picture</label>
+      <input id="picture" type="file" accept="image/*">
+      <img id="preview" alt="Profile picture preview">
+
+      <label for="profileColor">Profile Color</label>
+      <input id="profileColor" type="color" value="#8064e8">
+
+      <button type="submit">Create Account</button>
+      <p id="message"></p>
+    </form>
+
+    <p>Already have an account? <a href="login.html">Log in</a></p>
+    <a href="index.html">Back to Home</a>
+  </div>
+
+  <script>
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const strength = document.getElementById("strength");
+
+    document.getElementById("showPassword").addEventListener("change", e => {
+      password.type = e.target.checked ? "text" : "password";
+      confirmPassword.type = e.target.checked ? "text" : "password";
+    });
+
+    password.addEventListener("input", () => {
+      const value = password.value;
+      let score = 0;
+      if (value.length >= 8) score++;
+      if (/[A-Z]/.test(value)) score++;
+      if (/[0-9]/.test(value)) score++;
+      if (/[^A-Za-z0-9]/.test(value)) score++;
+
+      const levels = ["Very weak", "Weak", "Okay", "Strong", "Very strong"];
+      strength.textContent = "Password strength: " + levels[score];
+    });
+
+    document.getElementById("picture").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) return;
+
+      const preview = document.getElementById("preview");
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = "block";
+    });
+
+    document.getElementById("signupForm").addEventListener("submit", e => {
+      e.preventDefault();
+
+      if (password.value !== confirmPassword.value) {
+        document.getElementById("message").textContent =
+          "Your passwords do not match.";
+        return;
+      }
+
+      document.getElementById("message").textContent =
+        "The signup design is ready! Real account creation and email verification need a secure backend.";
+    });
+  </script>
+</body>
+</html>
+

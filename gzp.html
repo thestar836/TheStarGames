@@ -1,1 +1,179 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GZP | The Star Games</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .gzp-container {
+      max-width: 750px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .orb {
+      font-size: 90px;
+      text-align: center;
+      color: #c5a4ff;
+      text-shadow: 0 0 25px #a77aff, 0 0 60px #6948c5;
+      animation: magical 4s infinite ease-in-out;
+    }
+
+    .chat-box {
+      background: #171a36;
+      border: 1px solid #66518f;
+      border-radius: 15px;
+      padding: 20px;
+      min-height: 300px;
+      margin-top: 20px;
+    }
+
+    .message {
+      background: #29264e;
+      padding: 12px;
+      border-radius: 10px;
+      margin: 10px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .user-message {
+      background: #39305f;
+      text-align: right;
+    }
+
+    .chat-input {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .chat-input input {
+      flex: 1;
+      min-width: 0;
+      padding: 13px;
+      background: #171a36;
+      border: 1px solid #7663a8;
+      border-radius: 8px;
+      color: white;
+    }
+
+    .chat-input button {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      background: #c5a4ff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <a class="brand" href="index.html">✦ THE STAR GAMES</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="games.html">Gaming</a>
+    <a href="info.html">Info</a>
+    <a href="gzp.html">GZP</a>
+    <a href="community.html">Community</a>
+  </nav>
+</header>
+
+<main class="gzp-container">
+  <div class="orb">✧</div>
+
+  <h1 style="text-align:center">Meet GZP</h1>
+  <p style="text-align:center;color:#c5a4ff">
+    Your mysterious guide to The Star Games.
+  </p>
+
+  <div class="chat-box" id="chat">
+    <div class="message">
+      <strong>GZP:</strong> Greetings, traveler! I'm GZP.
+      What would you like to explore today?
+    </div>
+  </div>
+
+  <form class="chat-input" id="chatForm">
+    <input
+      id="userInput"
+      type="text"
+      placeholder="Talk to GZP..."
+      autocomplete="off"
+      required
+    >
+    <button type="submit">Send</button>
+  </form>
+</main>
+
+<script>
+  const chat = document.getElementById("chat");
+  const form = document.getElementById("chatForm");
+  const input = document.getElementById("userInput");
+
+  function addMessage(sender, message, className) {
+    const div = document.createElement("div");
+    div.className = "message " + className;
+
+    const label = document.createElement("strong");
+    label.textContent = sender + ": ";
+
+    const content = document.createElement("span");
+    content.textContent = message;
+
+    div.append(label, content);
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function getReply(message) {
+    const text = message.toLowerCase();
+
+    if (text.includes("hello") || text.includes("hi")) {
+      return "Greetings! Welcome to The Star Games!";
+    }
+
+    if (text.includes("game") || text.includes("play")) {
+      return "Visit the Gaming page to discover Star Tycoon and more!";
+    }
+
+    if (text.includes("star tycoon")) {
+      return "You can play Star Tycoon here: https://star-tycoon-play.base44.app/";
+    }
+
+    if (text.includes("who are you")) {
+      return "I am GZP, your futuristic guide to The Star Games!";
+    }
+
+    if (text.includes("community")) {
+      return "Our community space is currently in development. Stay tuned!";
+    }
+
+    if (text.includes("help")) {
+      return "I can help you find games and explore The Star Games!";
+    }
+
+    return "Interesting question! I'm still learning. Try asking me about games, Star Tycoon, or the website!";
+  }
+
+  form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const message = input.value.trim();
+    if (!message) return;
+
+    addMessage("You", message, "user-message");
+    input.value = "";
+
+    setTimeout(function() {
+      addMessage("GZP", getReply(message), "");
+    }, 500);
+  });
+</script>
+
+</body>
+</html>
+

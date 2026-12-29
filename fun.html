@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fun Zone | The Star Games</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .fun-container {
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .fun-card {
+      background: #171a36;
+      border: 1px solid #66518f;
+      border-radius: 16px;
+      padding: 28px;
+      margin: 22px 0;
+    }
+
+    .fun-card button {
+      padding: 13px 22px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #f5d477, #c5a4ff);
+      color: #101027;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+
+    #result {
+      color: #f5d477;
+      font-size: 20px;
+      margin-top: 20px;
+      min-height: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <a class="brand" href="index.html">✦ THE STAR GAMES</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="games.html">Gaming</a>
+    <a href="info.html">Info</a>
+    <a href="gzp.html">GZP</a>
+    <a href="community.html">Community</a>
+  </nav>
+</header>
+
+<main class="fun-container">
+
+  <div class="star-logo">✦</div>
+  <h1>THE FUN ZONE</h1>
+  <h2 style="color:#c5a4ff; margin-top:12px">
+    Expect the unexpected.
+  </h2>
+
+  <div class="fun-card">
+    <h2>Random Fun Fact</h2>
+    <p>Discover something interesting!</p>
+    <button onclick="randomFact()">SURPRISE ME</button>
+    <div id="result"></div>
+  </div>
+
+  <div class="fun-card">
+    <h2>Choose Your Cosmic Color</h2>
+    <p>Discover your random galaxy color.</p>
+    <button onclick="randomColor()">PICK MY COLOR</button>
+    <div id="colorResult"></div>
+  </div>
+
+  <div class="fun-card">
+    <h2>Random Challenge</h2>
+    <p>Get a silly little challenge.</p>
+    <button onclick="randomChallenge()">GIVE ME ONE</button>
+    <div id="challengeResult"></div>
+  </div>
+
+</main>
+
+<footer>
+  <p>THE STAR GAMES © 2026</p>
+  <p>The universe is yours to explore.</p>
+</footer>
+
+<script>
+  const facts = [
+    "A day on Venus is longer than its year.",
+    "Octopuses have three hearts.",
+    "Saturn could float in water if a big enough ocean existed.",
+    "Honey never spoils when stored properly.",
+    "Some stars are much larger than our Sun.",
+    "A group of flamingos is called a flamboyance."
+  ];
+
+  const colors = [
+    "Galaxy Purple",
+    "Starlight Gold",
+    "Nebula Blue",
+    "Cosmic Pink",
+    "Midnight Silver"
+  ];
+
+  const challenges = [
+    "Invent a name for a brand-new planet.",
+    "Draw a star without lifting your pencil.",
+    "Think of five things that remind you of space.",
+    "Create a secret code using three symbols.",
+    "Make up a silly alien greeting."
+  ];
+
+  function randomFact() {
+    document.getElementById("result").textContent =
+      facts[Math.floor(Math.random() * facts.length)];
+  }
+
+  function randomColor() {
+    document.getElementById("colorResult").textContent =
+      colors[Math.floor(Math.random() * colors.length)];
+  }
+
+  function randomChallenge() {
+    document.getElementById("challengeResult").textContent =
+      challenges[Math.floor(Math.random() * challenges.length)];
+  }
+</script>
+
+</body>
+</html>
